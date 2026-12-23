@@ -16,7 +16,6 @@ data/audio/
 data/chroma/
 data/chroma_backup/
 
-presentation/media/*.mov
 
 frontend/node_modules/
 frontend/dist/
