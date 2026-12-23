@@ -96,7 +96,7 @@ The model defaults to `gemini-2.5-flash`. Set `GEMINI_MODEL` to change it.
 Start the API, then the frontend:
 
 ```bash
-uv run uvicorn backend.api.main:app --reload --port 8000   # terminal 1
+uvicorn backend.api.main:app --reload --port 8000   # terminal 1
 cd frontend && pnpm install && pnpm dev                    # terminal 2
 ```
 
@@ -142,8 +142,8 @@ Traces show LLM calls, tool calls, latency and token usage at [smith.langchain.c
 ## 8. Evaluate
 
 ```bash
-uv run python backend/evaluation/cache_answers.py    # runs the agent on the Q&A set, writes eval_cache.json
-uv run python backend/evaluation/evaluate.py         # scores the cached answers with RAGAS
+python backend/evaluation/cache_answers.py    # runs the agent on the Q&A set, writes eval_cache.json
+python backend/evaluation/evaluate.py         # scores the cached answers with RAGAS
 ```
 
 `evaluate.py` takes `--metrics faithfulness,answer_relevancy`, `--from-cache PATH` and `--output PATH`. Results are in [architecture.md](architecture.md#evaluation).

@@ -9,7 +9,7 @@ Cero is a chat agent over the FILMIG / Plataforma Cero video archive. It answers
 - **Embeddable**: a chat widget with voice input and 6 languages (EN, ES, CA, FR, PT, DE), built as a single script tag.
 - **Evaluated**: RAGAS scores on a curated Q&A set (faithfulness 0.96, answer relevancy 0.78).
 
-<img src="data/images/cero-click.png" alt="Cero, the mascot of the chat agent" width="240">
+![The Cero chat widget open on the Plataforma Cero demo page](docs/assets/widget.png)
 
 ## How it works
 
@@ -26,7 +26,7 @@ uv venv --python 3.12 && source .venv/bin/activate
 uv pip install -r requirements.txt
 cp .env.example .env                       # set GEMINI_API_KEY (and GROQ_API_KEY for voice)
 python backend/scripts/rebuild_index.py    # builds data/chroma from the 10 transcripts in the repo
-uv run uvicorn backend.api.main:app --reload --port 8000
+uvicorn backend.api.main:app --reload --port 8000
 ```
 
 In a second terminal, run `cd frontend && pnpm install && pnpm dev`, then open `http://localhost:5173`. For the terminal agent, run `python backend/scripts/agent_cli.py`. You also need `ffmpeg` to transcribe new videos.

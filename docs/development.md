@@ -45,13 +45,13 @@ Then follow [Using Migrant Archive](usage.md) to run the agent and the widget.
 | --- | --- |
 | `python backend/scripts/rebuild_index.py` | Rebuild the ChromaDB index from the transcripts |
 | `python backend/scripts/agent_cli.py` | Terminal chat with the agent |
-| `uv run uvicorn backend.api.main:app --reload --port 8000` | API on port 8000 |
+| `uvicorn backend.api.main:app --reload --port 8000` | API on port 8000 |
 | `cd frontend && pnpm dev` | Widget dev server on port 5173, proxies `/api` to port 8000 |
 | `cd frontend && pnpm build` | Type-check, then build the app into `frontend/dist/` |
 | `cd frontend && pnpm build:widget` | Build the embeddable bundle into `frontend/dist-widget/` |
 | `python -m pytest tests/ -v` | Full test suite |
-| `uv run python backend/evaluation/cache_answers.py` | Cache agent answers for the evaluation |
-| `uv run python backend/evaluation/evaluate.py` | RAGAS scores from the cache |
+| `python backend/evaluation/cache_answers.py` | Cache agent answers for the evaluation |
+| `python backend/evaluation/evaluate.py` | RAGAS scores from the cache |
 
 Environment variables (names only; values go in `.env`):
 
