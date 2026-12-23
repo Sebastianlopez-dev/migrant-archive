@@ -17,7 +17,7 @@ def _deck_html() -> str:
 def test_presentation_deck_has_expected_section_count():
     html = _deck_html()
 
-    assert len(re.findall(r"<section\b", html)) == 13
+    assert len(re.findall(r"<section\b", html)) == 14
 
 
 def test_presentation_references_local_media_assets():
@@ -49,6 +49,6 @@ def test_obvious_slide_copy_regressions_are_absent():
     assert "<span class=\"bullet-key\">acces</span>" not in html
     assert "spanish agent" not in html
     assert "k3 retrieval" not in html
-    assert "Multilingual access" in html
+    assert "Multilingual interface" in html
     assert "Spanish agent" in html
     assert "top-3 retrieval" in html

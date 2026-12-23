@@ -227,16 +227,26 @@ def test_post_ask_accepts_no_intermediate_steps():
 # Phase 4: CORS + error handling ---------------------------------------------
 
 
-def test_empty_question_returns_422():
+def test_empty_question_returns_422(monkeypatch):
     from fastapi.testclient import TestClient
 
+    from backend.api.dependencies import get_agent
     from backend.api.main import app
 
-    client = TestClient(app)
-    response = client.post("/api/ask", json={"question": ""})
+    # Body validation must not depend on GEMINI_API_KEY being set locally.
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    fake_agent = _FakeAgent(answer="unused")
+    app.dependency_overrides[get_agent] = lambda: fake_agent
+
+    try:
+        client = TestClient(app)
+        response = client.post("/api/ask", json={"question": ""})
+    finally:
+        app.dependency_overrides.clear()
 
     assert response.status_code == 422
     assert "detail" in response.json()
+    assert fake_agent.last_config is None
 
 
 def test_cors_preflight_returns_allowed_origin():
