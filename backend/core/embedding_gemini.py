@@ -50,12 +50,15 @@ class GeminiEmbeddingProvider(EmbeddingProvider):
             return []
 
         embeddings: list[list[float]] = []
-        for text in texts:
+        for index, text in enumerate(texts):
             response = self._client.models.embed_content(
                 model=GEMINI_MODEL,
                 contents=text,
             )
-            embeddings.append(response.embeddings[0].values)
+            values = response.embeddings[0].values if response.embeddings else None
+            if values is None:
+                raise ValueError(f"Gemini returned no embedding for input {index}")
+            embeddings.append(values)
         return embeddings
 
     def embed_query(self, text: str) -> list[float]:

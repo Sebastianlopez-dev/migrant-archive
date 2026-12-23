@@ -31,7 +31,7 @@ frozenlist==1.8.0
 fsspec==2026.4.0
 google-auth==2.53.0
 google-genai==2.8.0
-groq==0.29.2
+groq==0.37.1
 googleapis-common-protos==1.75.0
 grpcio==1.81.1
 h11==0.16.0
@@ -100,7 +100,7 @@ referencing==0.37.0
 regex==2026.5.9
 requests==2.34.2
 requests-oauthlib==2.0.0
-rich==15.0.0
+rich==14.3.4
 rpds-py==2026.5.1
 safetensors==0.8.0
 scikit-learn==1.9.0
@@ -150,3 +150,4 @@ langsmith==0.9.1
 ragas==0.4.3
 filetype==1.2.0
 fastapi==0.115.12
+python-multipart==0.0.37

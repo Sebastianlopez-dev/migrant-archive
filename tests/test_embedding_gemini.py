@@ -89,3 +89,22 @@ class TestGeminiEmbeddingProvider:
 
         assert result == []
         mock_client.models.embed_content.assert_not_called()
+
+    @pytest.mark.parametrize(
+        "embeddings",
+        [None, [], [MagicMock(values=None)]],
+        ids=["embeddings-none", "embeddings-empty", "values-none"],
+    )
+    @patch.dict("os.environ", {"GEMINI_API_KEY": "test-key"})
+    @patch("backend.core.embedding_gemini.genai")
+    def test_embed_raises_when_api_returns_no_vector(self, mock_genai, embeddings):
+        """A response without a vector raises a clear ValueError, not a TypeError."""
+        mock_client = MagicMock()
+        mock_genai.Client.return_value = mock_client
+        mock_client.models.embed_content.return_value = MagicMock(embeddings=embeddings)
+
+        provider = GeminiEmbeddingProvider()
+
+        with pytest.raises(ValueError, match="no embedding"):
+            provider.embed(["first", "second"])
+        assert mock_client.models.embed_content.call_count == 1
