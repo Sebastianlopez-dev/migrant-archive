@@ -10,7 +10,7 @@
 | FastAPI backend, LangSmith tracing | Works |
 | Chat widget, voice input, 6 languages | Works |
 | Demo page, embeddable widget bundle | Works |
-| Presentation deck (14 slides) | Done |
+| Presentation slides | Done; published at [sebaslopez.com](https://www.sebaslopez.com/projects/migrant-archive) |
 | RAGAS evaluation on 5 curated questions | Done; a larger set is future work |
 | Deployment (Railway, Fly.io, Cloudflare compared) | Not done |
 | Running inside the real Plataforma Cero site | Planned; needs approval from the content owner |
@@ -77,7 +77,6 @@ frontend/            index.html, embed-demo.html, index-demo/, vite.config.ts, v
 tests/               pytest suite, one file per area
 data/                raw/whisper (transcripts), chroma (index, not in git), images, youtube-links.txt
 notebooks/           Colab notebook for GPU transcription
-presentation/        HTML slide deck
 docs/                Guides and the project report PDF
 openspec/            Specs, designs and proposals for each feature
 ```
@@ -100,6 +99,6 @@ Some tests skip without `GEMINI_API_KEY`. The frontend tests call `pnpm` and bui
 | Vector store and scripts | `test_vector_store.py`, `test_extract_sample.py`, `test_rebuild_index.py`, `test_pipeline_e2e.py` |
 | Agent | `test_agent.py`, `test_speaker_extraction.py` |
 | API and frontend | `test_api.py`, `test_frontend.py`, `test_langsmith.py` |
-| Evaluation and slides | `test_evaluation.py`, `test_presentation.py` |
+| Evaluation | `test_evaluation.py` |
 
 `tests/conftest.py` sets `LANGSMITH_TRACING=false` for every test run, so tests never send traces.

@@ -37,6 +37,6 @@ In a second terminal, run `cd frontend && pnpm install && pnpm dev`, then open `
 - Status, build from source, commands, layout, tests → [docs/development.md](docs/development.md)
 - Pipeline, chunking, ChromaDB, agent, API, voice, evaluation → [docs/architecture.md](docs/architecture.md)
 - Project report → [docs/migrant-archive-agent.pdf](docs/migrant-archive-agent.pdf)
-- Presentation slides → [presentation/migrant-archive-slides.html](presentation/migrant-archive-slides.html)
+- Presentation slides → [sebaslopez.com/projects/migrant-archive](https://www.sebaslopez.com/projects/migrant-archive)
 
 Migrant Archive: narratives that resist.
